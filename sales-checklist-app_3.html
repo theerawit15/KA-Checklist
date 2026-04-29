@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales KA Checklist — เทียนไหว้พระ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9922A;
+    --gold-light: #F0C060;
+    --gold-pale: #FFF8E7;
+    --red: #B83232;
+    --red-light: #F5E0E0;
+    --dark: #1A1208;
+    --ink: #2D2010;
+    --mid: #6B5533;
+    --muted: #A08060;
+    --bg: #FAF6EF;
+    --white: #FFFDF8;
+    --green: #2A6B3A;
+    --green-light: #E5F2E8;
+    --border: #E8D9BB;
+    --shadow: 0 2px 12px rgba(120,80,20,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: linear-gradient(135deg, #1A1208 0%, #3A2410 60%, #5A3618 100%);
+    color: var(--gold-light);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 20px rgba(0,0,0,0.35);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid rgba(201,146,42,0.25);
+  }
+  .header-brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-icon { font-size: 26px; }
+  .brand-title { font-size: 17px; font-weight: 700; color: var(--gold-light); letter-spacing: 0.3px; }
+  .brand-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .header-date {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .header-date strong { color: var(--gold-light); font-size: 13px; }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    padding: 0 14px;
+    gap: 4px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border: none; background: none;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+  .nav-tab:hover:not(.active) { color: var(--gold-light); }
+
+  /* ===== MAIN ===== */
+  .main { padding: 16px; max-width: 680px; margin: 0 auto; }
+
+  /* PAGE */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== STORE INFO CARD ===== */
+  .store-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .store-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .store-card-title {
+    font-size: 13px; font-weight: 600; color: var(--mid);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .store-type-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-lmt { background: #E8F0FE; color: #1A56C4; }
+  .badge-grocery { background: #E5F2E8; color: var(--green); }
+  .badge-religious { background: #FFF0D6; color: var(--gold); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-group label {
+    display: block; font-size: 12px; color: var(--muted);
+    font-weight: 500; margin-bottom: 4px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit; font-size: 14px;
+    color: var(--ink);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+    background: var(--white);
+  }
+  .form-group textarea { resize: vertical; min-height: 60px; }
+
+  /* ===== CHECKLIST SECTION ===== */
+  .section {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 16px;
+    background: linear-gradient(90deg, var(--gold-pale), var(--white));
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header-left { display: flex; align-items: center; gap: 10px; }
+  .section-icon { font-size: 20px; }
+  .section-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .section-progress {
+    font-size: 12px; color: var(--muted); font-weight: 500;
+  }
+  .section-progress.done { color: var(--green); font-weight: 600; }
+  .section-toggle { color: var(--muted); font-size: 12px; transition: transform 0.25s; }
+  .section-toggle.open { transform: rotate(180deg); }
+
+  .section-body { padding: 8px 0; }
+  .section-body.collapsed { display: none; }
+
+  /* CHECK ITEM */
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5EFE3;
+    transition: background 0.15s;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item:active { background: var(--gold-pale); }
+
+  .check-item input[type="checkbox"] { display: none; }
+  .custom-check {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s;
+    margin-top: 1px;
+  }
+  .custom-check.checked {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .custom-check.checked::after {
+    content: '✓';
+    color: white; font-size: 13px; font-weight: 700;
+  }
+  .check-item-label {
+    flex: 1; cursor: pointer;
+  }
+  .check-item-text {
+    font-size: 14px; color: var(--ink); line-height: 1.4;
+    font-weight: 400;
+  }
+  .check-item-text.done { color: var(--muted); text-decoration: line-through; }
+  .check-item-sub {
+    font-size: 11px; color: var(--muted); margin-top: 2px;
+  }
+  .check-item-critical .check-item-text::before {
+    content: '⚠ ';
+    color: var(--red);
+    font-size: 12px;
+  }
+  .check-item-photo {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; cursor: pointer; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .check-item-photo:hover { border-color: var(--gold); color: var(--gold); }
+  .check-item-photo.has-photo {
+    border: 2px solid var(--green); background: var(--green-light); color: var(--green);
+  }
+
+  /* ===== SCORE BAR ===== */
+  .score-bar-wrap {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .score-bar-title { font-size: 13px; color: var(--mid); font-weight: 600; margin-bottom: 10px; }
+  .score-bar-track {
+    height: 10px; background: #EDE5D5; border-radius: 99px; overflow: hidden; margin-bottom: 8px;
+  }
+  .score-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--gold), var(--green));
+    transition: width 0.5s ease;
+  }
+  .score-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .score-pct { font-size: 22px; font-weight: 700; color: var(--green); }
+
+  /* ===== SUMMARY / REPORT PAGE ===== */
+  .summary-header {
+    background: linear-gradient(135deg, #1A1208, #3A2410);
+    color: var(--gold-light);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .summary-header h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .summary-header p { font-size: 12px; color: var(--muted); }
+
+  .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .issue-list { margin-bottom: 16px; }
+  .issue-item {
+    background: var(--red-light);
+    border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--red);
+  }
+
+  /* ===== ROUTE PAGE ===== */
+  .route-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .route-card:active { box-shadow: 0 0 0 2px var(--gold); }
+  .route-num {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--gold);
+  }
+  .route-info { flex: 1; }
+  .route-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .route-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .route-status {
+    padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+  }
+  .status-pending { background: #FFF8E7; color: var(--gold); }
+  .status-done { background: var(--green-light); color: var(--green); }
+  .status-skip { background: #F0F0F0; color: #999; }
+
+  /* ADD BUTTON */
+  .fab {
+    position: fixed; bottom: 24px; right: 20px;
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--gold), #E8A020);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: white;
+    box-shadow: 0 4px 20px rgba(201,146,42,0.45);
+    cursor: pointer; border: none;
+    transition: transform 0.2s;
+    z-index: 50;
+  }
+  .fab:active { transform: scale(0.92); }
+
+  /* SUBMIT BTN */
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #1A1208, #3A2410);
+    color: var(--gold-light);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    transition: opacity 0.2s;
+  }
+  .btn-primary:active { opacity: 0.85; }
+  .btn-secondary {
+    width: 100%;
+    padding: 12px;
+    background: var(--white);
+    color: var(--mid);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .btn-secondary:active { background: var(--gold-pale); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: white;
+    padding: 10px 24px; border-radius: 99px;
+    font-size: 14px; font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    z-index: 200;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .toast.show { opacity: 1; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+    z-index: 150; display: none; align-items: flex-end;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); width: 100%; max-width: 680px; margin: 0 auto;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 20px 32px;
+    max-height: 80vh; overflow-y: auto;
+  }
+  .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--ink); }
+  .note-input {
+    width: 100%; padding: 12px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-family: inherit; font-size: 14px;
+    resize: none; min-height: 80px; outline: none; color: var(--ink);
+  }
+  .note-input:focus { border-color: var(--gold); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-right: 4px; }
+  .tag-info { background: #E8F0FE; color: #1A56C4; }
+  .tag-warn { background: #FFF0D6; color: var(--gold); }
+  .tag-ok { background: var(--green-light); color: var(--green); }
+
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
+  .empty-state-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="header-top">
+    <div class="header-brand">
+      <span class="brand-icon">🕯️</span>
+      <div>
+        <div class="brand-title">KA Sales Checklist</div>
+        <div class="brand-sub">เทียนไหว้พระ · ระบบตรวจร้าน</div>
+      </div>
+    </div>
+    <div class="header-date">
+      <strong id="hdr-date">—</strong><br>
+      <span id="hdr-salesperson">เซลล์: ยังไม่ได้เลือก</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('route')">📍 เส้นทางวันนี้</button>
+    <button class="nav-tab" onclick="showPage('checklist')">✅ ตรวจร้าน</button>
+    <button class="nav-tab" onclick="showPage('report')">📊 สรุปผล</button>
+    <button class="nav-tab" onclick="showPage('dashboard')">📈 Dashboard</button>
+    <button class="nav-tab" onclick="showPage('settings')">⚙️ ตั้งค่า</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ========== PAGE: ROUTE ========== -->
+  <div id="page-route" class="page active">
+    <div class="score-bar-wrap">
+      <div class="score-bar-title">ความคืบหน้าวันนี้</div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="flex:1">
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="route-progress-bar" style="width:0%"></div>
+          </div>
+          <div class="score-labels">
+            <span id="route-done-count">0 ร้านแล้ว</span>
+            <span id="route-total-count">จาก 0 ร้าน</span>
+          </div>
+        </div>
+        <div class="score-pct" id="route-pct">0%</div>
+      </div>
+    </div>
+
+    <div id="route-list"></div>
+
+    <button class="btn-secondary" onclick="openAddStoreModal()">+ เพิ่มร้านในเส้นทาง</button>
+  </div>
+
+  <!-- ========== PAGE: CHECKLIST ========== -->
+  <div id="page-checklist" class="page">
+    <div id="no-store-selected" class="empty-state">
+      <div class="empty-state-icon">🏪</div>
+      <p>เลือกร้านจากหน้า "เส้นทางวันนี้"<br>เพื่อเริ่มตรวจเช็คลิสต์</p>
+    </div>
+
+    <div id="checklist-content" style="display:none">
+      <!-- Store Info -->
+      <div class="store-card">
+        <div class="store-card-header">
+          <div class="store-card-title" id="cl-store-type-label">ข้อมูลร้าน</div>
+          <span class="store-type-badge" id="cl-store-badge">—</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ชื่อร้าน</label>
+            <input type="text" id="cl-store-name" readonly style="background:#F5F0E8">
+          </div>
+          <div class="form-group">
+            <label>รหัสร้าน</label>
+            <input type="text" id="cl-store-code" readonly style="background:#F5F0E8">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ชื่อเจ้าของ/ผู้รับผิดชอบ</label>
+            <input type="text" id="cl-contact" placeholder="ชื่อ-นามสกุล">
+          </div>
+          <div class="form-group">
+            <label>เบอร์โทรติดต่อ</label>
+            <input type="tel" id="cl-phone" placeholder="08x-xxx-xxxx">
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>ที่อยู่ / โซน</label>
+            <input type="text" id="cl-address" placeholder="ย่าน / ตำบล / อำเภอ">
+          </div>
+        </div>
+      </div>
+
+      <!-- SCORE BAR -->
+      <div class="score-bar-wrap">
+        <div class="score-bar-title">คะแนนการตรวจ</div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div style="flex:1">
+            <div class="score-bar-track">
+              <div class="score-bar-fill" id="cl-progress-bar" style="width:0%"></div>
+            </div>
+            <div class="score-labels">
+              <span id="cl-done-count">ทำแล้ว 0 ข้อ</span>
+              <span id="cl-total-count">จาก 0 ข้อ</span>
+            </div>
+          </div>
+          <div class="score-pct" id="cl-pct">0%</div>
+        </div>
+      </div>
+
+      <!-- SECTIONS -->
+      <div id="sections-container"></div>
+
+      <div id="issue-notes-section" class="store-card" style="margin-top:8px">
+        <div class="store-card-title" style="margin-bottom:10px">📝 บันทึกปัญหา / ข้อสังเกต</div>
+        <textarea id="cl-notes" class="note-input" placeholder="ระบุปัญหา สิ่งที่ต้องติดตาม หรือข้อความพิเศษ..."></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="submitChecklist()">💾 บันทึกและส่งรายงาน</button>
+      <button class="btn-secondary" onclick="showPage('route')">← กลับหน้าเส้นทาง</button>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: REPORT ========== -->
+  <div id="page-report" class="page">
+    <div class="summary-header">
+      <h2>📊 สรุปผลการทำงานวันนี้</h2>
+      <p id="rpt-date-label">—</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num" id="rpt-total">0</div>
+        <div class="stat-label">ร้านในเส้นทาง</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="rpt-done" style="color:var(--green)">0</div>
+        <div class="stat-label">ตรวจแล้ว</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="rpt-pending" style="color:var(--red)">0</div>
+        <div class="stat-label">ยังไม่ตรวจ</div>
+      </div>
+    </div>
+
+    <div class="store-card">
+      <div class="store-card-title" style="margin-bottom:10px">📋 สถานะแต่ละร้าน</div>
+      <div id="rpt-store-list"></div>
+    </div>
+
+    <div id="rpt-issues-wrap" class="store-card" style="display:none">
+      <div class="store-card-title" style="margin-bottom:10px;color:var(--red)">⚠️ ปัญหาที่พบ</div>
+      <div class="issue-list" id="rpt-issue-list"></div>
+    </div>
+
+    <button class="btn-primary" onclick="exportReport()">📤 ส่งรายงานให้ผู้จัดการ</button>
+  </div>
+
+  <!-- ========== PAGE: SETTINGS ========== -->
+  <div id="page-settings" class="page">
+    <div class="store-card">
+      <div class="store-card-title" style="margin-bottom:12px">👤 ข้อมูลเซลล์</div>
+      <div class="form-group" style="margin-bottom:10px">
+        <label>ชื่อ-นามสกุล</label>
+        <input type="text" id="s-name" placeholder="ชื่อเซลล์">
+      </div>
+      <div class="form-group" style="margin-bottom:10px">
+        <label>รหัสพนักงาน</label>
+        <input type="text" id="s-empcode" placeholder="EMP-XXXX">
+      </div>
+      <div class="form-group" style="margin-bottom:10px">
+        <label>เขตพื้นที่</label>
+        <input type="text" id="s-zone" placeholder="เช่น กรุงเทพฯ โซนใต้">
+      </div>
+      <button class="btn-primary" onclick="saveSettings()">💾 บันทึกข้อมูล</button>
+    </div>
+
+    <div class="store-card">
+      <div class="store-card-title" style="margin-bottom:12px">🗄️ ข้อมูล</div>
+      <button class="btn-secondary" onclick="clearToday()">🔄 รีเซ็ตข้อมูลวันนี้</button>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: DASHBOARD ========== -->
+  <div id="page-dashboard" class="page">
+
+    <!-- Header bar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+      <div>
+        <div style="font-size:16px;font-weight:700;color:var(--ink)">สรุปประจำเดือน</div>
+        <div style="font-size:12px;color:var(--muted)" id="db-sub-header">—</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <select id="db-sel-month" onchange="renderDashboard()" style="font-size:12px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--ink);font-family:inherit">
+          <option value="1">ม.ค.</option><option value="2">ก.พ.</option><option value="3">มี.ค.</option>
+          <option value="4" selected>เม.ย.</option><option value="5">พ.ค.</option><option value="6">มิ.ย.</option>
+          <option value="7">ก.ค.</option><option value="8">ส.ค.</option><option value="9">ก.ย.</option>
+          <option value="10">ต.ค.</option><option value="11">พ.ย.</option><option value="12">ธ.ค.</option>
+        </select>
+        <select id="db-sel-year" onchange="renderDashboard()" style="font-size:12px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--ink);font-family:inherit">
+          <option value="2568" selected>2568</option><option value="2567">2567</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- TOP 4 METRIC CARDS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px" id="db-metric-grid"></div>
+
+    <!-- ATTENDANCE PANEL -->
+    <div class="store-card" style="margin-bottom:14px">
+      <div class="store-card-title" style="margin-bottom:12px">📅 วันทำงานประจำเดือน</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px" id="db-attend-grid"></div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600">PO ประจำเดือน</div>
+        <div id="db-po-list"></div>
+      </div>
+    </div>
+
+    <!-- KA TOP 5 -->
+    <div class="store-card" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div class="store-card-title">🏆 ยอดขาย KA 5 ราย</div>
+        <div style="display:flex;gap:4px">
+          <button class="db-tab active" id="ka-tab-m" onclick="setDbKATab('month')" style="font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--gold-pale);color:var(--gold);cursor:pointer;font-family:inherit;font-weight:600">เดือน</button>
+          <button class="db-tab" id="ka-tab-y" onclick="setDbKATab('year')" style="font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--white);color:var(--muted);cursor:pointer;font-family:inherit">ปีนี้</button>
+        </div>
+      </div>
+      <div id="db-ka-list"></div>
+    </div>
+
+    <!-- COLLECTION PANEL -->
+    <div class="store-card" style="margin-bottom:14px">
+      <div class="store-card-title" style="margin-bottom:10px">💰 การเก็บเงินประจำเดือน</div>
+      <div id="db-coll-list"></div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px;color:var(--muted)">รวมเก็บได้แล้ว</span>
+        <span style="font-size:16px;font-weight:700;color:var(--green)" id="db-coll-total">—</span>
+      </div>
+    </div>
+
+    <!-- OVERDUE ALERT PANEL -->
+    <div id="db-overdue-panel" class="store-card" style="margin-bottom:14px;border:1.5px solid var(--red);display:none">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <span style="font-size:16px">🚨</span>
+        <div class="store-card-title" style="color:var(--red)">ร้านค้างชำระเกิน 30 วัน</div>
+      </div>
+      <div id="db-overdue-list"></div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--red-light);display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:var(--red)">ยอดค้างชำระรวม</span>
+        <span style="font-size:16px;font-weight:700;color:var(--red)" id="db-overdue-total">—</span>
+      </div>
+    </div>
+
+    <!-- SALES CHART -->
+    <div class="store-card" style="margin-bottom:14px">
+      <div class="store-card-title" style="margin-bottom:10px">📊 ยอดขายรายเดือน (ทั้งปี)</div>
+      <div style="display:flex;gap:14px;margin-bottom:10px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)"><span style="width:12px;height:12px;border-radius:3px;background:#3266ad;display:inline-block"></span>ยอดขายจริง</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)"><span style="width:12px;height:4px;border-radius:2px;background:var(--border);border:1px dashed var(--muted);display:inline-block"></span>เป้าหมาย</span>
+      </div>
+      <div style="position:relative;width:100%;height:200px">
+        <canvas id="db-sales-chart" role="img" aria-label="กราฟยอดขายรายเดือนทั้งปีเทียบกับเป้าหมาย">ยอดขายรายเดือน</canvas>
+      </div>
+    </div>
+
+    <!-- POWER SKU -->
+    <div class="store-card" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div class="store-card-title">⚡ Power SKU</div>
+        <div style="display:flex;gap:4px">
+          <button id="sku-tab-m" onclick="setDbSKUTab('month')" style="font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--gold-pale);color:var(--gold);cursor:pointer;font-family:inherit;font-weight:600">เดือน</button>
+          <button id="sku-tab-y" onclick="setDbSKUTab('year')" style="font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--white);color:var(--muted);cursor:pointer;font-family:inherit">ปีนี้</button>
+        </div>
+      </div>
+      <div id="db-sku-list"></div>
+    </div>
+
+    <button class="btn-primary" onclick="exportMonthlyReport()">📤 ส่งรายงานประจำเดือน</button>
+  </div>
+
+</div><!-- /main -->
+
+<!-- ADD STORE MODAL -->
+<div class="modal-overlay" id="add-store-modal">
+  <div class="modal">
+    <div class="modal-title">🏪 เพิ่มร้านในเส้นทาง</div>
+    <div class="form-group" style="margin-bottom:10px">
+      <label>ชื่อร้าน *</label>
+      <input type="text" id="new-store-name" placeholder="ร้านสังฆภัณฑ์ศรีสมบูรณ์">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>รหัสร้าน</label>
+        <input type="text" id="new-store-code" placeholder="KA-001">
+      </div>
+      <div class="form-group">
+        <label>ประเภทร้าน *</label>
+        <select id="new-store-type">
+          <option value="religious">สังฆภัณฑ์</option>
+          <option value="grocery">โชว์ห่วย</option>
+          <option value="lmt">LMT / มินิมาร์ท</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:10px">
+      <label>ที่อยู่ / โซน</label>
+      <input type="text" id="new-store-addr" placeholder="ย่าน / ตำบล">
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>ลำดับในเส้นทาง</label>
+      <input type="number" id="new-store-order" placeholder="1, 2, 3..." min="1">
+    </div>
+    <button class="btn-primary" onclick="addStore()">+ เพิ่มร้าน</button>
+    <button class="btn-secondary" onclick="closeModal()">ยกเลิก</button>
+  </div>
+</div>
+
+<!-- DATA INPUT MODAL -->
+<div class="modal-overlay" id="data-input-modal">
+  <div class="modal">
+    <div class="modal-title">✏️ กรอกข้อมูลประจำเดือน</div>
+    <div style="display:flex;gap:6px;margin-bottom:14px">
+      <select id="di-month" style="flex:1;font-size:13px;padding:8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;color:var(--ink);background:var(--white)">
+        <option value="1">ม.ค.</option><option value="2">ก.พ.</option><option value="3">มี.ค.</option>
+        <option value="4" selected>เม.ย.</option><option value="5">พ.ค.</option><option value="6">มิ.ย.</option>
+        <option value="7">ก.ค.</option><option value="8">ส.ค.</option><option value="9">ก.ย.</option>
+        <option value="10">ต.ค.</option><option value="11">พ.ย.</option><option value="12">ธ.ค.</option>
+      </select>
+      <select id="di-year" style="flex:1;font-size:13px;padding:8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;color:var(--ink);background:var(--white)">
+        <option value="2568" selected>2568</option><option value="2567">2567</option>
+      </select>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;color:var(--mid);margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:6px">📦 ยอดขาย</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+      <div class="form-group"><label>ยอดขายจริง (บาท)</label><input type="number" id="di-sales-actual" placeholder="1245000"></div>
+      <div class="form-group"><label>เป้าหมาย (บาท)</label><input type="number" id="di-sales-target" placeholder="1400000"></div>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;color:var(--mid);margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:6px">📅 วันทำงาน</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px">
+      <div class="form-group"><label>ทำงาน</label><input type="number" id="di-att-work" placeholder="21" min="0" max="31"></div>
+      <div class="form-group"><label>ขาดงาน</label><input type="number" id="di-att-absent" placeholder="0" min="0"></div>
+      <div class="form-group"><label>ลา</label><input type="number" id="di-att-leave" placeholder="0" min="0"></div>
+      <div class="form-group"><label>มาสาย</label><input type="number" id="di-att-late" placeholder="0" min="0"></div>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;color:var(--mid);margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:6px">💰 การเก็บเงิน — เพิ่มรายการ</div>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;margin-bottom:6px">
+      <input type="text" id="di-coll-store" placeholder="ชื่อร้าน" style="padding:8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;color:var(--ink)">
+      <input type="number" id="di-coll-amount" placeholder="ยอดรวม" style="padding:8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;color:var(--ink)">
+      <input type="number" id="di-coll-collected" placeholder="เก็บได้" style="padding:8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;color:var(--ink)">
+      <select id="di-coll-status" style="padding:8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:12px;color:var(--ink);background:var(--white)">
+        <option value="collected">เก็บแล้ว</option>
+        <option value="partial">บางส่วน</option>
+        <option value="overdue">ค้างชำระ</option>
+        <option value="pending">รอชำระ</option>
+      </select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:12px">
+      <input type="date" id="di-coll-due" style="padding:8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;color:var(--ink)">
+      <input type="number" id="di-coll-overdue" placeholder="วันค้าง (ถ้ามี)" min="0" style="padding:8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;color:var(--ink)">
+      <button onclick="addCollectionItem()" style="padding:8px 14px;background:var(--gold);color:white;border:none;border-radius:8px;font-family:inherit;font-size:13px;cursor:pointer;font-weight:600">+ เพิ่ม</button>
+    </div>
+    <div id="di-coll-preview" style="margin-bottom:14px;max-height:140px;overflow-y:auto"></div>
+
+    <button class="btn-primary" onclick="saveDataModal()">💾 บันทึกข้อมูลเดือนนี้</button>
+    <button class="btn-secondary" onclick="closeDataModal()">ยกเลิก</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DATA =====================
+const CHECKLIST_TEMPLATE = [
+  {
+    id: 'stock',
+    icon: '📦',
+    title: 'สต็อกสินค้า',
+    items: [
+      { id:'s1', text:'ตรวจสอบสต็อกเทียนไหว้พระทุกขนาด (เล็ก/กลาง/ใหญ่)', sub:'เปรียบเทียบกับ Min-Stock ที่กำหนด', critical:true },
+      { id:'s2', text:'สต็อกเทียนธูปเพียงพอ ไม่ต่ำกว่าระดับ minimum', sub:'ระบุจำนวนชิ้นที่เหลือในบันทึก' },
+      { id:'s3', text:'ไม่มีสินค้าหมดอายุหรือกล่องชำรุดบนชั้นวาง', critical:true },
+      { id:'s4', text:'สินค้าใหม่ / โปรโมชั่นพิเศษมีในร้าน', sub:'SKU โปรฯ ประจำเดือน' },
+      { id:'s5', text:'สต็อกในสโตร์หลังร้านเพียงพอรองรับ 1–2 สัปดาห์', photo:true },
+    ]
+  },
+  {
+    id: 'display',
+    icon: '🪧',
+    title: 'การจัดวางและโชว์สินค้า',
+    items: [
+      { id:'d1', text:'สินค้าตั้งโชว์ในจุดเด่น มองเห็นง่ายจากทางเข้า', critical:true, photo:true },
+      { id:'d2', text:'ป้ายราคา (Price Tag) ครบทุก SKU ถูกต้องและอ่านได้ชัด', critical:true },
+      { id:'d3', text:'มีป้ายโปรโมชั่น / POSM ติดตั้งถูกต้องตามมาตรฐาน', photo:true },
+      { id:'d4', text:'สินค้าเรียงตามแพลนโนแกรม (ยี่ห้อ/ขนาด) ถูกต้อง' },
+      { id:'d5', text:'ชั้นวางสะอาด ไม่มีฝุ่น หรือกล่องยุบ' },
+      { id:'d6', text:'สินค้าไม่ถูกซ่อนโดยสินค้าคู่แข่ง', critical:true },
+    ]
+  },
+  {
+    id: 'order',
+    icon: '🛒',
+    title: 'การสั่งซื้อและยอดขาย',
+    items: [
+      { id:'o1', text:'บันทึกยอดซื้อครั้งล่าสุด และวันที่สั่งซื้อ' },
+      { id:'o2', text:'เสนอออร์เดอร์ใหม่ (ตามยอดขายและสต็อกที่เหลือ)', critical:true },
+      { id:'o3', text:'แจ้งโปรโมชั่น / ส่วนลดประจำเดือนให้เจ้าของร้านรับทราบ' },
+      { id:'o4', text:'ตรวจสอบเครดิตค้างชำระ (ถ้ามี)', critical:true },
+      { id:'o5', text:'ถ่ายรูปใบสั่งซื้อ / ใบเสร็จ', photo:true },
+    ]
+  },
+  {
+    id: 'relationship',
+    icon: '🤝',
+    title: 'ความสัมพันธ์และข้อมูลคู่แข่ง',
+    items: [
+      { id:'r1', text:'พูดคุยกับเจ้าของร้าน / พนักงาน (สอบถาม Feedback)' },
+      { id:'r2', text:'สำรวจสินค้าคู่แข่งบนชั้นวาง (ราคา / โปรโมชั่น)', photo:true },
+      { id:'r3', text:'รับรู้ปัญหาหรือข้อร้องเรียนจากร้าน', sub:'บันทึกในช่องหมายเหตุ' },
+      { id:'r4', text:'แจ้งกิจกรรมทางการตลาด / งานเทศกาลล่วงหน้า' },
+    ]
+  },
+  {
+    id: 'seasonal',
+    icon: '🎋',
+    title: 'เทศกาล / สินค้าตามฤดูกาล',
+    items: [
+      { id:'t1', text:'สต็อกเทียนพิเศษเทศกาล (เช่น ตรุษจีน สารทจีน วันพระ) เพียงพอ', critical:true },
+      { id:'t2', text:'จัดโซนสินค้าเทศกาลแยกโดดเด่น', photo:true },
+      { id:'t3', text:'ป้ายราคาสินค้าเทศกาลถูกต้อง' },
+      { id:'t4', text:'สินค้า bundle เทศกาล (ชุดไหว้ / เซ็ตธูปเทียน) มีพร้อม' },
+    ]
+  },
+  {
+    id: 'admin',
+    icon: '📋',
+    title: 'งานเอกสารและรายงาน',
+    items: [
+      { id:'a1', text:'บันทึก GPS / เวลาเข้า-ออกร้าน', critical:true },
+      { id:'a2', text:'ถ่ายรูปหน้าร้าน (ก่อน-หลัง)' , photo:true },
+      { id:'a3', text:'อัปเดตข้อมูลร้านในระบบ (เบอร์โทร / เจ้าของ)' },
+      { id:'a4', text:'ส่งรายงานการเยี่ยมร้านครบถ้วน', critical:true },
+    ]
+  }
+];
+
+let state = {
+  salesperson: { name:'', empcode:'', zone:'' },
+  stores: [],
+  currentStoreId: null,
+  checklists: {},  // storeId -> { checks:{}, notes:'', submitted:false, contact:'', phone:'' }
+};
+
+// Load from localStorage
+function loadState() {
+  try {
+    const s = localStorage.getItem('kaChecklist_v1');
+    if (s) Object.assign(state, JSON.parse(s));
+  } catch(e) {}
+}
+function saveState() {
+  localStorage.setItem('kaChecklist_v1', JSON.stringify(state));
+}
+loadState();
+
+// ===================== UTILS =====================
+function today() {
+  return new Date().toLocaleDateString('th-TH', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+function todayISO() {
+  return new Date().toISOString().slice(0,10);
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+function allCheckItems() {
+  return CHECKLIST_TEMPLATE.flatMap(s => s.items);
+}
+function getChecklist(storeId) {
+  if (!state.checklists[storeId]) {
+    state.checklists[storeId] = { checks:{}, notes:'', submitted:false, contact:'', phone:'', address:'' };
+  }
+  return state.checklists[storeId];
+}
+function storeScore(storeId) {
+  const cl = state.checklists[storeId];
+  if (!cl) return 0;
+  const total = allCheckItems().length;
+  const done = Object.values(cl.checks).filter(v => v === true || v === 'photo').length;
+  return total > 0 ? Math.round(done/total*100) : 0;
+}
+
+// ===================== HEADER =====================
+function updateHeader() {
+  document.getElementById('hdr-date').textContent = today();
+  document.getElementById('hdr-salesperson').textContent =
+    state.salesperson.name ? `เซลล์: ${state.salesperson.name}` : 'เซลล์: ยังไม่ได้ตั้งค่า';
+}
+updateHeader();
+
+// ===================== NAV =====================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = {route:0, checklist:1, report:2, dashboard:3, settings:4};
+  if (map[name] !== undefined) tabs[map[name]].classList.add('active');
+  if (name === 'route') renderRoute();
+  if (name === 'report') renderReport();
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'settings') loadSettings();
+}
+
+// ===================== ROUTE =====================
+function renderRoute() {
+  const list = document.getElementById('route-list');
+  const stores = state.stores.sort((a,b) => a.order - b.order);
+  const done = stores.filter(s => state.checklists[s.id]?.submitted).length;
+  const total = stores.length;
+  const pct = total > 0 ? Math.round(done/total*100) : 0;
+
+  document.getElementById('route-progress-bar').style.width = pct+'%';
+  document.getElementById('route-done-count').textContent = done + ' ร้านแล้ว';
+  document.getElementById('route-total-count').textContent = 'จาก ' + total + ' ร้าน';
+  document.getElementById('route-pct').textContent = pct+'%';
+
+  if (!stores.length) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📍</div><p>ยังไม่มีร้านในเส้นทาง<br>กด "+ เพิ่มร้านในเส้นทาง" ด้านล่าง</p></div>`;
+    return;
+  }
+
+  list.innerHTML = stores.map((s,i) => {
+    const cl = state.checklists[s.id];
+    const submitted = cl?.submitted;
+    const score = storeScore(s.id);
+    const typeMap = { religious:'สังฆภัณฑ์', grocery:'โชว์ห่วย', lmt:'LMT/มินิมาร์ท' };
+    const badgeMap = { religious:'badge-religious', grocery:'badge-grocery', lmt:'badge-lmt' };
+    let statusHtml = submitted
+      ? `<span class="route-status status-done">✓ ตรวจแล้ว ${score}%</span>`
+      : score > 0
+        ? `<span class="route-status status-pending">กำลังทำ ${score}%</span>`
+        : `<span class="route-status status-pending">รอตรวจ</span>`;
+    return `
+      <div class="route-card" onclick="openStore('${s.id}')">
+        <div class="route-num">${i+1}</div>
+        <div class="route-info">
+          <div class="route-name">${s.name}</div>
+          <div class="route-meta">
+            <span class="store-type-badge ${badgeMap[s.type]}" style="font-size:10px;padding:2px 7px">${typeMap[s.type]}</span>
+            ${s.addr ? ' · '+s.addr : ''}
+            ${s.code ? ' · '+s.code : ''}
+          </div>
+        </div>
+        ${statusHtml}
+      </div>`;
+  }).join('');
+}
+
+function openStore(storeId) {
+  state.currentStoreId = storeId;
+  saveState();
+  renderChecklist(storeId);
+  showPage('checklist');
+}
+
+// ===================== CHECKLIST =====================
+function renderChecklist(storeId) {
+  const store = state.stores.find(s => s.id === storeId);
+  if (!store) return;
+
+  document.getElementById('no-store-selected').style.display = 'none';
+  document.getElementById('checklist-content').style.display = 'block';
+
+  const typeMap = { religious:'สังฆภัณฑ์', grocery:'โชว์ห่วย', lmt:'LMT/มินิมาร์ท' };
+  const badgeMap = { religious:'badge-religious', grocery:'badge-grocery', lmt:'badge-lmt' };
+  document.getElementById('cl-store-type-label').textContent = typeMap[store.type] || 'ร้านค้า';
+  document.getElementById('cl-store-badge').textContent = typeMap[store.type] || store.type;
+  document.getElementById('cl-store-badge').className = 'store-type-badge ' + (badgeMap[store.type] || '');
+  document.getElementById('cl-store-name').value = store.name;
+  document.getElementById('cl-store-code').value = store.code || '';
+
+  const cl = getChecklist(storeId);
+  document.getElementById('cl-contact').value = cl.contact || '';
+  document.getElementById('cl-phone').value = cl.phone || '';
+  document.getElementById('cl-address').value = store.addr || cl.address || '';
+  document.getElementById('cl-notes').value = cl.notes || '';
+
+  renderSections(storeId);
+  updateClProgress(storeId);
+}
+
+function renderSections(storeId) {
+  const cl = getChecklist(storeId);
+  const container = document.getElementById('sections-container');
+
+  container.innerHTML = CHECKLIST_TEMPLATE.map(section => {
+    const total = section.items.length;
+    const done = section.items.filter(item => cl.checks[item.id] === true || cl.checks[item.id] === 'photo').length;
+    const isDone = done === total;
+    const isOpen = !cl['collapsed_'+section.id];
+
+    const itemsHtml = section.items.map(item => {
+      const checked = cl.checks[item.id] === true || cl.checks[item.id] === 'photo';
+      const hasPhoto = cl.checks[item.id] === 'photo';
+      return `
+        <div class="check-item ${item.critical ? 'check-item-critical' : ''}">
+          <label class="custom-check ${checked ? 'checked' : ''}" onclick="toggleCheck('${storeId}','${item.id}',this)"></label>
+          <div class="check-item-label" onclick="toggleCheck('${storeId}','${item.id}',this.previousElementSibling)">
+            <div class="check-item-text ${checked ? 'done' : ''}" id="lbl-${item.id}">${item.text}</div>
+            ${item.sub ? `<div class="check-item-sub">${item.sub}</div>` : ''}
+          </div>
+          ${item.photo ? `<div class="check-item-photo ${hasPhoto ? 'has-photo' : ''}" onclick="togglePhoto('${storeId}','${item.id}',this)" title="ถ่ายรูป">📷</div>` : ''}
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="section">
+        <div class="section-header" onclick="toggleSection('${storeId}','${section.id}',this)">
+          <div class="section-header-left">
+            <span class="section-icon">${section.icon}</span>
+            <span class="section-title">${section.title}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="section-progress ${isDone ? 'done' : ''}">${done}/${total}</span>
+            <span class="section-toggle ${isOpen ? 'open' : ''}">▼</span>
+          </div>
+        </div>
+        <div class="section-body ${isOpen ? '' : 'collapsed'}">${itemsHtml}</div>
+      </div>`;
+  }).join('');
+}
+
+function toggleCheck(storeId, itemId, el) {
+  const cl = getChecklist(storeId);
+  const wasChecked = cl.checks[itemId] === true || cl.checks[itemId] === 'photo';
+  // preserve photo if has photo
+  if (cl.checks[itemId] === 'photo' && !wasChecked) {
+    cl.checks[itemId] = 'photo';
+  } else {
+    cl.checks[itemId] = wasChecked ? false : true;
+  }
+  saveState();
+  renderSections(storeId);
+  updateClProgress(storeId);
+}
+
+function togglePhoto(storeId, itemId, el) {
+  const cl = getChecklist(storeId);
+  if (cl.checks[itemId] === 'photo') {
+    cl.checks[itemId] = true;
+    el.classList.remove('has-photo');
+  } else {
+    cl.checks[itemId] = 'photo';
+    el.classList.add('has-photo');
+  }
+  saveState();
+  renderSections(storeId);
+  updateClProgress(storeId);
+}
+
+function toggleSection(storeId, sectionId, el) {
+  const cl = getChecklist(storeId);
+  const key = 'collapsed_'+sectionId;
+  cl[key] = !cl[key];
+  saveState();
+  const body = el.nextElementSibling;
+  const toggle = el.querySelector('.section-toggle');
+  body.classList.toggle('collapsed', cl[key]);
+  toggle.classList.toggle('open', !cl[key]);
+}
+
+function updateClProgress(storeId) {
+  const total = allCheckItems().length;
+  const cl = getChecklist(storeId);
+  const done = Object.values(cl.checks).filter(v => v === true || v === 'photo').length;
+  const pct = total > 0 ? Math.round(done/total*100) : 0;
+  document.getElementById('cl-progress-bar').style.width = pct+'%';
+  document.getElementById('cl-done-count').textContent = 'ทำแล้ว '+done+' ข้อ';
+  document.getElementById('cl-total-count').textContent = 'จาก '+total+' ข้อ';
+  document.getElementById('cl-pct').textContent = pct+'%';
+}
+
+function submitChecklist() {
+  const storeId = state.currentStoreId;
+  if (!storeId) return;
+  const cl = getChecklist(storeId);
+  cl.contact = document.getElementById('cl-contact').value;
+  cl.phone = document.getElementById('cl-phone').value;
+  cl.address = document.getElementById('cl-address').value;
+  cl.notes = document.getElementById('cl-notes').value;
+  cl.submitted = true;
+  cl.submittedAt = new Date().toISOString();
+  saveState();
+  showToast('✅ บันทึกสำเร็จ!');
+  setTimeout(() => showPage('route'), 1200);
+}
+
+// ===================== REPORT =====================
+function renderReport() {
+  const stores = state.stores;
+  const done = stores.filter(s => state.checklists[s.id]?.submitted).length;
+  const pending = stores.length - done;
+
+  document.getElementById('rpt-date-label').textContent = today();
+  document.getElementById('rpt-total').textContent = stores.length;
+  document.getElementById('rpt-done').textContent = done;
+  document.getElementById('rpt-pending').textContent = pending;
+
+  const typeMap = { religious:'สังฆภัณฑ์', grocery:'โชว์ห่วย', lmt:'LMT/มินิมาร์ท' };
+  const listEl = document.getElementById('rpt-store-list');
+  if (!stores.length) {
+    listEl.innerHTML = '<div class="empty-state" style="padding:20px"><p>ยังไม่มีร้านในเส้นทาง</p></div>';
+  } else {
+    listEl.innerHTML = stores.sort((a,b)=>a.order-b.order).map(s => {
+      const cl = state.checklists[s.id];
+      const submitted = cl?.submitted;
+      const score = storeScore(s.id);
+      const statusIcon = submitted ? '✅' : score > 0 ? '🔄' : '⏳';
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-size:14px;font-weight:600">${statusIcon} ${s.name}</div>
+          <div style="font-size:11px;color:var(--muted)">${typeMap[s.type]||s.type} ${s.addr ? '· '+s.addr : ''}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:16px;font-weight:700;color:${score>=80?'var(--green)':score>=50?'var(--gold)':'var(--red)'}">${score}%</div>
+          <div style="font-size:10px;color:var(--muted)">${submitted?'ส่งแล้ว':'ยังไม่ส่ง'}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Issues
+  const allIssues = stores.map(s => {
+    const cl = state.checklists[s.id];
+    if (cl?.notes) return { store: s.name, note: cl.notes };
+    return null;
+  }).filter(Boolean);
+
+  const issuesWrap = document.getElementById('rpt-issues-wrap');
+  if (allIssues.length) {
+    issuesWrap.style.display = 'block';
+    document.getElementById('rpt-issue-list').innerHTML = allIssues.map(i =>
+      `<div class="issue-item"><strong>${i.store}:</strong> ${i.note}</div>`
+    ).join('');
+  } else {
+    issuesWrap.style.display = 'none';
+  }
+}
+
+function exportReport() {
+  const stores = state.stores;
+  let txt = `รายงานการเยี่ยมร้าน ${today()}\n`;
+  txt += `เซลล์: ${state.salesperson.name || '—'} | เขต: ${state.salesperson.zone || '—'}\n`;
+  txt += `${'─'.repeat(40)}\n`;
+  stores.forEach((s,i) => {
+    const score = storeScore(s.id);
+    const cl = state.checklists[s.id];
+    txt += `${i+1}. ${s.name} — ${score}% ${cl?.submitted ? '✅' : '⏳'}\n`;
+    if (cl?.notes) txt += `   ปัญหา: ${cl.notes}\n`;
+  });
+  txt += `\nสรุป: ตรวจแล้ว ${stores.filter(s=>state.checklists[s.id]?.submitted).length}/${stores.length} ร้าน`;
+
+  if (navigator.share) {
+    navigator.share({ title: 'รายงานการเยี่ยมร้าน', text: txt });
+  } else {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 คัดลอกรายงานแล้ว!'));
+  }
+}
+
+// ===================== SETTINGS =====================
+function loadSettings() {
+  document.getElementById('s-name').value = state.salesperson.name || '';
+  document.getElementById('s-empcode').value = state.salesperson.empcode || '';
+  document.getElementById('s-zone').value = state.salesperson.zone || '';
+}
+function saveSettings() {
+  state.salesperson.name = document.getElementById('s-name').value.trim();
+  state.salesperson.empcode = document.getElementById('s-empcode').value.trim();
+  state.salesperson.zone = document.getElementById('s-zone').value.trim();
+  saveState();
+  updateHeader();
+  showToast('💾 บันทึกแล้ว!');
+}
+function clearToday() {
+  if (confirm('ลบข้อมูลการตรวจวันนี้ทั้งหมด?')) {
+    state.checklists = {};
+    saveState();
+    renderRoute();
+    showToast('🔄 รีเซ็ตแล้ว');
+  }
+}
+
+// ===================== ADD STORE =====================
+function openAddStoreModal() {
+  document.getElementById('add-store-modal').classList.add('open');
+  document.getElementById('new-store-order').value = state.stores.length + 1;
+  document.getElementById('new-store-code').value = 'KA-' + String(state.stores.length+1).padStart(3,'0');
+}
+function closeModal() {
+  document.getElementById('add-store-modal').classList.remove('open');
+}
+function addStore() {
+  const name = document.getElementById('new-store-name').value.trim();
+  if (!name) { alert('กรุณาระบุชื่อร้าน'); return; }
+  const store = {
+    id: 'store_' + Date.now(),
+    name,
+    code: document.getElementById('new-store-code').value.trim(),
+    type: document.getElementById('new-store-type').value,
+    addr: document.getElementById('new-store-addr').value.trim(),
+    order: parseInt(document.getElementById('new-store-order').value) || state.stores.length+1,
+  };
+  state.stores.push(store);
+  saveState();
+  closeModal();
+  renderRoute();
+  showToast('🏪 เพิ่มร้านสำเร็จ!');
+  document.getElementById('new-store-name').value = '';
+  document.getElementById('new-store-addr').value = '';
+}
+
+// Close modal on overlay click
+document.getElementById('add-store-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Initial render
+renderRoute();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ===================== DASHBOARD DATA =====================
+const DB_DATA = {
+  months: {
+    '4-2568': {
+      sales: { actual:1245000, target:1400000 },
+      attendance: { work:21, absent:1, leave:1, late:2, totalWork:23 },
+      po: [
+        { store:'ร้านสังฆภัณฑ์ศรีสมบูรณ์', qty:12, value:182000 },
+        { store:'โชว์ห่วยไทยเจริญ', qty:9, value:155000 },
+        { store:'LMT มีนทรัพย์', qty:8, value:143000 },
+        { store:'อื่นๆ (+35 ร้าน)', qty:9, value:765000 },
+      ],
+      ka: [
+        { name:'ร้านสังฆภัณฑ์ศรีสมบูรณ์', month:182000, monthTarget:200000, year:610000, yearTarget:800000 },
+        { name:'โชว์ห่วยไทยเจริญ', month:155000, monthTarget:160000, year:520000, yearTarget:640000 },
+        { name:'LMT มีนทรัพย์', month:143000, monthTarget:150000, year:480000, yearTarget:600000 },
+        { name:'ร้านพุทธภัณฑ์พรชัย', month:118000, monthTarget:140000, year:390000, yearTarget:560000 },
+        { name:'โชว์ห่วยสุขสันต์', month:97000, monthTarget:100000, year:330000, yearTarget:400000 },
+      ],
+      collections: [
+        { store:'ร้านสังฆภัณฑ์ศรีสมบูรณ์', dueDate:'2025-04-05', amount:182000, status:'collected', collected:182000, overdueDays:0 },
+        { store:'โชว์ห่วยไทยเจริญ', dueDate:'2025-04-08', amount:155000, status:'collected', collected:155000, overdueDays:0 },
+        { store:'LMT มีนทรัพย์', dueDate:'2025-04-12', amount:143000, status:'partial', collected:80000, overdueDays:17 },
+        { store:'ร้านพุทธภัณฑ์พรชัย', dueDate:'2025-03-20', amount:118000, status:'overdue', collected:0, overdueDays:40 },
+        { store:'โชว์ห่วยสุขสันต์', dueDate:'2025-04-20', amount:97000, status:'collected', collected:97000, overdueDays:0 },
+        { store:'ร้านมงคลพุทธ', dueDate:'2025-03-15', amount:76000, status:'overdue', collected:0, overdueDays:45 },
+        { store:'โชว์ห่วยธนะพร', dueDate:'2025-04-25', amount:64000, status:'pending', collected:0, overdueDays:4 },
+        { store:'ร้านไทยธรรม', dueDate:'2025-03-28', amount:52000, status:'overdue', collected:0, overdueDays:32 },
+      ],
+      sku: [
+        { name:'เทียนขนาดเล็ก 12ชิ้น', code:'TK-S12', month:310000, monthTarget:350000, year:1050000, yearTarget:1400000 },
+        { name:'เทียนขนาดกลาง 6ชิ้น', code:'TK-M06', month:285000, monthTarget:300000, year:960000, yearTarget:1200000 },
+        { name:'เทียนแท่งใหญ่ (คู่)', code:'TK-L02', month:198000, monthTarget:250000, year:660000, yearTarget:1000000 },
+        { name:'ธูปหอม 100ดอก', code:'DH-100', month:242000, monthTarget:260000, year:810000, yearTarget:1040000 },
+        { name:'เทียนไขขาว 24ชิ้น', code:'TW-W24', month:128000, monthTarget:140000, year:430000, yearTarget:560000 },
+        { name:'ชุดเซ็ตไหว้ Premium', code:'SET-P01', month:82000, monthTarget:100000, year:275000, yearTarget:400000 },
+      ],
+      monthly:    [980000,1100000,1320000,1245000,null,null,null,null,null,null,null,null],
+      monthlyTgt: [1100000,1200000,1300000,1400000,1400000,1400000,1400000,1400000,1400000,1400000,1400000,1400000],
+    }
+  }
+};
+let dbKATab='month', dbSKUTab='month', dbChartInst=null;
+
+function getDbData() {
+  const m = document.getElementById('db-sel-month').value;
+  const y = document.getElementById('db-sel-year').value;
+  return DB_DATA.months[`${m}-${y}`] || DB_DATA.months['4-2568'];
+}
+function fmtB(n){ return n==null?'—':'฿'+n.toLocaleString('th-TH'); }
+function pctN(a,b){ return b?Math.round(a/b*100):0; }
+function achColor(p){ return p>=100?'var(--green)':p>=80?'var(--gold)':'var(--red)'; }
+function achBg(p){ return p>=100?'var(--green-light)':p>=80?'var(--gold-pale)':'var(--red-light)'; }
+
+function renderDashboard() {
+  const d = getDbData();
+  const m = document.getElementById('db-sel-month');
+  const y = document.getElementById('db-sel-year');
+  document.getElementById('db-sub-header').textContent =
+    `เซลล์: ${state.salesperson.name||'—'} · เขต: ${state.salesperson.zone||'—'} · ${m.options[m.selectedIndex].text} ${y.value}`;
+
+  renderDbMetrics(d);
+  renderDbAttendance(d);
+  renderDbPO(d);
+  renderDbKA(d, dbKATab);
+  renderDbCollections(d);
+  renderDbSKU(d, dbSKUTab);
+  renderDbChart(d);
+}
+
+function renderDbMetrics(d) {
+  const s = d.sales;
+  const achPct = pctN(s.actual, s.target);
+  const collAmt = d.collections.reduce((a,c)=>a+(c.collected||0),0);
+  const collTotal = d.collections.reduce((a,c)=>a+c.amount,0);
+  const collPct = pctN(collAmt, collTotal);
+  const poTotal = d.po.reduce((a,p)=>a+p.qty,0);
+  const poValue = d.po.reduce((a,p)=>a+p.value,0);
+
+  const cards = [
+    { icon:'📦', label:'ยอดขายเดือนนี้', val:(s.actual/1000).toFixed(0)+'K', unit:'บาท', pct:achPct, sub:`เป้า ${(s.target/1000).toFixed(0)}K` },
+    { icon:'🛒', label:'PO ประจำเดือน', val:poTotal, unit:'ใบ', pct:null, sub:fmtB(poValue) },
+    { icon:'💰', label:'เก็บเงินได้', val:(collAmt/1000).toFixed(0)+'K', unit:'บาท', pct:collPct, sub:`${collPct}% ของยอดรวม` },
+    { icon:'📅', label:'วันทำงาน', val:d.attendance.work, unit:'วัน', pct:null, sub:`ขาด ${d.attendance.absent} · ลา ${d.attendance.leave} · สาย ${d.attendance.late}` },
+  ];
+
+  document.getElementById('db-metric-grid').innerHTML = cards.map(c => `
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px;box-shadow:var(--shadow)">
+      <div style="font-size:18px;margin-bottom:6px">${c.icon}</div>
+      <div style="font-size:11px;color:var(--muted);font-weight:500;margin-bottom:4px">${c.label}</div>
+      <div style="font-size:22px;font-weight:700;color:var(--ink)">${c.val} <span style="font-size:12px;font-weight:400;color:var(--muted)">${c.unit}</span></div>
+      ${c.pct!==null ? `<div style="font-size:11px;font-weight:600;color:${achColor(c.pct)};margin-top:3px">${c.pct}% achievement</div>` : `<div style="font-size:11px;color:var(--muted);margin-top:3px">${c.sub}</div>`}
+    </div>`).join('');
+}
+
+function renderDbAttendance(d) {
+  const a = d.attendance;
+  const items = [
+    { lbl:'วันทำงานจริง', val:a.work, cls:'var(--green)' },
+    { lbl:'ขาดงาน', val:a.absent, cls:a.absent>0?'var(--red)':'var(--green)' },
+    { lbl:'ลา', val:a.leave, cls:a.leave>1?'var(--gold)':'var(--ink)' },
+    { lbl:'มาสาย', val:a.late, cls:a.late>2?'var(--gold)':'var(--ink)' },
+    { lbl:'วันทำการ', val:a.totalWork, cls:'var(--ink)' },
+    { lbl:'วันหยุด', val:a.totalWork-a.work-a.absent-a.leave, cls:'var(--muted)' },
+  ];
+  document.getElementById('db-attend-grid').innerHTML = items.map(i=>`
+    <div style="background:var(--bg);border-radius:10px;padding:10px;text-align:center">
+      <div style="font-size:20px;font-weight:700;color:${i.cls}">${i.val}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">${i.lbl}</div>
+    </div>`).join('');
+}
+
+function renderDbPO(d) {
+  document.getElementById('db-po-list').innerHTML = d.po.map(p=>`
+    <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px">
+      <span style="color:var(--ink)">${p.store}</span>
+      <span style="color:var(--muted)">${p.qty} ใบ &nbsp;<strong style="color:var(--ink)">${(p.value/1000).toFixed(0)}K</strong></span>
+    </div>`).join('');
+}
+
+function renderDbKA(d, tab) {
+  const list = d.ka;
+  const max = Math.max(...list.map(k=>tab==='month'?k.month:k.year));
+  document.getElementById('db-ka-list').innerHTML = list.map((k,i)=>{
+    const val = tab==='month'?k.month:k.year;
+    const tgt = tab==='month'?k.monthTarget:k.yearTarget;
+    const p = pctN(val,tgt);
+    const w = Math.round(val/max*100);
+    return `<div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border)">
+      <div style="width:22px;height:22px;border-radius:50%;background:${i<3?'var(--gold-pale)':'var(--bg)'};border:1.5px solid ${i<3?'var(--gold)':'var(--border)'};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:${i<3?'var(--gold)':'var(--muted)'};flex-shrink:0">${i+1}</div>
+      <div style="flex:1;font-size:13px;color:var(--ink)">${k.name}</div>
+      <div style="width:80px;height:6px;background:var(--bg);border-radius:99px;overflow:hidden;flex-shrink:0"><div style="width:${w}%;height:100%;background:${achColor(p)};border-radius:99px"></div></div>
+      <div style="text-align:right;min-width:50px;font-size:12px;font-weight:600;color:var(--ink)">${(val/1000).toFixed(0)}K</div>
+      <div style="min-width:36px;text-align:right;font-size:11px;font-weight:600;color:${achColor(p)}">${p}%</div>
+    </div>`;
+  }).join('');
+}
+
+function renderDbCollections(d) {
+  const today = new Date();
+  const statusMap = {
+    collected:{label:'เก็บแล้ว', bg:'var(--green-light)', color:'var(--green)', dot:'var(--green)'},
+    partial:  {label:'บางส่วน', bg:'var(--gold-pale)',   color:'var(--gold)',  dot:'var(--gold)'},
+    overdue:  {label:'ค้างชำระ', bg:'var(--red-light)',  color:'var(--red)',   dot:'var(--red)'},
+    pending:  {label:'รอชำระ',   bg:'#F0F0F0',           color:'#888',         dot:'#ccc'},
+  };
+  const collected = d.collections.reduce((a,c)=>a+(c.collected||0),0);
+  document.getElementById('db-coll-list').innerHTML = d.collections.map(c=>{
+    const st = statusMap[c.status] || statusMap.pending;
+    const dueFmt = new Date(c.dueDate).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+    const outstanding = c.amount-(c.collected||0);
+    return `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="width:8px;height:8px;border-radius:50%;background:${st.dot};flex-shrink:0"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.store}</div>
+        <div style="font-size:10px;color:var(--muted)">ครบ ${dueFmt} · ยอด ${(c.amount/1000).toFixed(0)}K ${outstanding>0&&c.status!=='collected'?'· ค้าง '+(outstanding/1000).toFixed(0)+'K':''}</div>
+      </div>
+      ${c.overdueDays>0?`<div style="font-size:10px;padding:2px 6px;border-radius:6px;background:var(--red-light);color:var(--red);font-weight:600;white-space:nowrap">${c.overdueDays} วัน</div>`:''}
+      <div style="font-size:10px;padding:2px 8px;border-radius:99px;background:${st.bg};color:${st.color};font-weight:600;white-space:nowrap">${st.label}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('db-coll-total').textContent = fmtB(collected);
+
+  // Overdue > 30 days panel
+  const overdueList = d.collections.filter(c=>c.overdueDays>=30).sort((a,b)=>b.overdueDays-a.overdueDays);
+  const panel = document.getElementById('db-overdue-panel');
+  if(overdueList.length>0){
+    panel.style.display='block';
+    const overdueTotal = overdueList.reduce((a,c)=>a+(c.amount-(c.collected||0)),0);
+    document.getElementById('db-overdue-total').textContent = fmtB(overdueTotal);
+    document.getElementById('db-overdue-list').innerHTML = overdueList.map((c,i)=>{
+      const outstanding = c.amount-(c.collected||0);
+      const dueFmt = new Date(c.dueDate).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+      return `<div style="background:var(--red-light);border-radius:10px;padding:10px 12px;margin-bottom:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div style="font-size:13px;font-weight:600;color:var(--red)">${i+1}. ${c.store}</div>
+          <div style="font-size:15px;font-weight:700;color:var(--red)">${fmtB(outstanding)}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:11px;color:var(--mid)">ครบกำหนด: ${dueFmt}</div>
+          <div style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--red);color:white">ค้าง ${c.overdueDays} วัน</div>
+        </div>
+      </div>`;
+    }).join('');
+  } else {
+    panel.style.display='none';
+  }
+}
+
+function renderDbSKU(d, tab) {
+  document.getElementById('db-sku-list').innerHTML = d.sku.map(s=>{
+    const val = tab==='month'?s.month:s.year;
+    const tgt = tab==='month'?s.monthTarget:s.yearTarget;
+    const p = pctN(val,tgt);
+    const w = Math.round(val/tgt*100);
+    return `<div style="padding:9px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+        <div>
+          <div style="font-size:13px;color:var(--ink);font-weight:500">${s.name}</div>
+          <div style="font-size:11px;color:var(--muted)">${s.code}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:14px;font-weight:700;color:var(--ink)">${(val/1000).toFixed(0)}K</div>
+          <div style="font-size:10px;color:var(--muted)">เป้า ${(tgt/1000).toFixed(0)}K</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="flex:1;height:6px;background:var(--bg);border-radius:99px;overflow:hidden">
+          <div style="width:${Math.min(w,100)}%;height:100%;background:${achColor(p)};border-radius:99px"></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:${achColor(p)};min-width:34px;text-align:right">${p}%</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderDbChart(d) {
+  const labels = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const actData = d.monthly.map(v=>v!=null?Math.round(v/1000):null);
+  const tgtData = d.monthlyTgt.map(v=>v!=null?Math.round(v/1000):null);
+  const ctx = document.getElementById('db-sales-chart').getContext('2d');
+  if(dbChartInst){ dbChartInst.destroy(); }
+  dbChartInst = new Chart(ctx, {
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        { label:'ยอดขายจริง', data:actData, backgroundColor:'#3266ad', borderRadius:4, barPercentage:0.55, skipNull:true },
+        { label:'เป้าหมาย', data:tgtData, type:'line', borderColor:'#C9922A', borderDash:[4,3], borderWidth:1.5, pointRadius:0, fill:false, tension:0 }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c=>`฿${(c.raw*1000).toLocaleString('th-TH')}` }} },
+      scales:{
+        x:{ ticks:{font:{size:11}, autoSkip:false, maxRotation:0, color:'#A08060'}, grid:{display:false} },
+        y:{ ticks:{font:{size:11}, callback:v=>`${v}K`, color:'#A08060'}, grid:{color:'rgba(200,180,150,0.15)'}, beginAtZero:true }
+      }
+    }
+  });
+}
+
+function setDbKATab(tab) {
+  dbKATab = tab;
+  document.getElementById('ka-tab-m').style.cssText = tab==='month'
+    ? 'font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--gold-pale);color:var(--gold);cursor:pointer;font-family:inherit;font-weight:600'
+    : 'font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--white);color:var(--muted);cursor:pointer;font-family:inherit';
+  document.getElementById('ka-tab-y').style.cssText = tab==='year'
+    ? 'font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--gold-pale);color:var(--gold);cursor:pointer;font-family:inherit;font-weight:600'
+    : 'font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--white);color:var(--muted);cursor:pointer;font-family:inherit';
+  renderDbKA(getDbData(), tab);
+}
+
+function setDbSKUTab(tab) {
+  dbSKUTab = tab;
+  document.getElementById('sku-tab-m').style.cssText = tab==='month'
+    ? 'font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--gold-pale);color:var(--gold);cursor:pointer;font-family:inherit;font-weight:600'
+    : 'font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--white);color:var(--muted);cursor:pointer;font-family:inherit';
+  document.getElementById('sku-tab-y').style.cssText = tab==='year'
+    ? 'font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--gold-pale);color:var(--gold);cursor:pointer;font-family:inherit;font-weight:600'
+    : 'font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--white);color:var(--muted);cursor:pointer;font-family:inherit';
+  renderDbSKU(getDbData(), tab);
+}
+
+function exportMonthlyReport() {
+  const d = getDbData();
+  const m = document.getElementById('db-sel-month');
+  const y = document.getElementById('db-sel-year').value;
+  const monthName = m.options[m.selectedIndex].text;
+  const achPct = pctN(d.sales.actual, d.sales.target);
+  const collAmt = d.collections.filter(c=>c.status==='collected').reduce((a,c)=>a+c.amount,0);
+
+  let txt = `📋 รายงานประจำเดือน ${monthName} ${y}\n`;
+  txt += `เซลล์: ${state.salesperson.name||'—'} | เขต: ${state.salesperson.zone||'—'}\n`;
+  txt += `${'─'.repeat(40)}\n`;
+  txt += `💰 ยอดขาย: ฿${d.sales.actual.toLocaleString()} (${achPct}% ของเป้า)\n`;
+  txt += `📅 วันทำงาน: ${d.attendance.work} วัน | ขาด ${d.attendance.absent} | ลา ${d.attendance.leave} | สาย ${d.attendance.late}\n`;
+  txt += `\n🏆 KA TOP 5:\n`;
+  d.ka.forEach((k,i) => {
+    txt += `  ${i+1}. ${k.name}: ฿${k.month.toLocaleString()} (${pctN(k.month,k.monthTarget)}%)\n`;
+  });
+  txt += `\n💳 การเก็บเงิน: ฿${collAmt.toLocaleString()} จากทั้งหมด ฿${d.collections.reduce((a,c)=>a+c.amount,0).toLocaleString()}\n`;
+  txt += `\n⚡ Power SKU:\n`;
+  d.sku.forEach(s => {
+    txt += `  ${s.name} (${s.code}): ฿${s.month.toLocaleString()} / เป้า ฿${s.monthTarget.toLocaleString()} = ${pctN(s.month,s.monthTarget)}%\n`;
+  });
+
+  if (navigator.share) {
+    navigator.share({ title:`รายงาน ${monthName} ${y}`, text: txt });
+  } else {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 คัดลอกรายงานแล้ว!'));
+  }
+}
+
+// ===================== DATA INPUT MODAL =====================
+let diCollItems = [];
+
+function openDataModal() {
+  diCollItems = [];
+  const d = getDbData();
+  document.getElementById('di-sales-actual').value = d.sales.actual;
+  document.getElementById('di-sales-target').value = d.sales.target;
+  document.getElementById('di-att-work').value = d.attendance.work;
+  document.getElementById('di-att-absent').value = d.attendance.absent;
+  document.getElementById('di-att-leave').value = d.attendance.leave;
+  document.getElementById('di-att-late').value = d.attendance.late;
+  document.getElementById('di-month').value = document.getElementById('db-sel-month').value;
+  document.getElementById('di-year').value = document.getElementById('db-sel-year').value;
+  diCollItems = JSON.parse(JSON.stringify(d.collections));
+  renderDiCollPreview();
+  document.getElementById('data-input-modal').classList.add('open');
+}
+function closeDataModal() {
+  document.getElementById('data-input-modal').classList.remove('open');
+}
+function addCollectionItem() {
+  const store = document.getElementById('di-coll-store').value.trim();
+  const amount = parseInt(document.getElementById('di-coll-amount').value)||0;
+  const collected = parseInt(document.getElementById('di-coll-collected').value)||0;
+  const status = document.getElementById('di-coll-status').value;
+  const dueDate = document.getElementById('di-coll-due').value || new Date().toISOString().slice(0,10);
+  const overdueDays = parseInt(document.getElementById('di-coll-overdue').value)||0;
+  if(!store){ showToast('กรุณาระบุชื่อร้าน'); return; }
+  diCollItems.push({ store, amount, collected, status, dueDate, overdueDays });
+  renderDiCollPreview();
+  document.getElementById('di-coll-store').value='';
+  document.getElementById('di-coll-amount').value='';
+  document.getElementById('di-coll-collected').value='';
+  document.getElementById('di-coll-overdue').value='';
+}
+function removeDiColl(i) {
+  diCollItems.splice(i,1);
+  renderDiCollPreview();
+}
+function renderDiCollPreview() {
+  const el = document.getElementById('di-coll-preview');
+  if(!diCollItems.length){ el.innerHTML='<div style="font-size:12px;color:var(--muted);padding:8px 0">ยังไม่มีรายการ</div>'; return; }
+  const statusMap = { collected:'เก็บแล้ว', partial:'บางส่วน', overdue:'ค้างชำระ', pending:'รอชำระ' };
+  el.innerHTML = diCollItems.map((c,i)=>`
+    <div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px">
+      <div style="flex:1;color:var(--ink)">${c.store}</div>
+      <div style="color:var(--muted)">${(c.amount/1000).toFixed(0)}K / เก็บ ${(c.collected/1000).toFixed(0)}K</div>
+      ${c.overdueDays>0?`<div style="color:var(--red);font-weight:600">${c.overdueDays}วัน</div>`:''}
+      <div style="color:var(--muted)">${statusMap[c.status]||c.status}</div>
+      <button onclick="removeDiColl(${i})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:14px;padding:0 4px">×</button>
+    </div>`).join('');
+}
+function saveDataModal() {
+  const m = document.getElementById('di-month').value;
+  const y = document.getElementById('di-year').value;
+  const key = `${m}-${y}`;
+  const existing = DB_DATA.months[key] || JSON.parse(JSON.stringify(DB_DATA.months['4-2568']));
+  existing.sales.actual = parseInt(document.getElementById('di-sales-actual').value)||existing.sales.actual;
+  existing.sales.target = parseInt(document.getElementById('di-sales-target').value)||existing.sales.target;
+  existing.attendance.work = parseInt(document.getElementById('di-att-work').value)||existing.attendance.work;
+  existing.attendance.absent = parseInt(document.getElementById('di-att-absent').value)||0;
+  existing.attendance.leave = parseInt(document.getElementById('di-att-leave').value)||0;
+  existing.attendance.late = parseInt(document.getElementById('di-att-late').value)||0;
+  if(diCollItems.length>0) existing.collections = diCollItems;
+  DB_DATA.months[key] = existing;
+  document.getElementById('db-sel-month').value = m;
+  document.getElementById('db-sel-year').value = y;
+  closeDataModal();
+  renderDashboard();
+  showToast('💾 บันทึกข้อมูลแล้ว!');
+}
+document.getElementById('data-input-modal').addEventListener('click',function(e){if(e.target===this)closeDataModal();});
+
+</script>
+</body>
+</html>
